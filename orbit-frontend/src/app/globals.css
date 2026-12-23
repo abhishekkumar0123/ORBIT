@@ -1,0 +1,48 @@
+/* Tailwind base */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global CSS variables */
+:root {
+  --background: var(--color-background, #ffffff);
+  --foreground: var(--color-foreground, #171717);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Import SCSS variables and base styles */
+@import "~@/styles/variables";
+
+/* Body with CSS variable support */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body, "Inter", "DM Sans", system-ui, -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: var(--space-2, 0.5rem);
+  height: var(--space-2, 0.5rem);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--neutral-slate, #f1f5f9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neutral-border, #e2e8f0);
+  border-radius: var(--radius-md, 8px);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neutral-muted, #718096);
+}
